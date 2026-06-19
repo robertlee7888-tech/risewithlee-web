@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiseWithLee — Discipline. Mindset. Faith. A weekly podcast.</title>
+<meta name="description" content="RiseWithLee is a weekly motivational podcast on discipline, mindset, perseverance, and faith. One idea, three stories, about twenty honest minutes. Listen on Spotify.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   RiseWithLee — "Forge at Dawn"
+   Single-page podcast site. Mobile-first, static.
+   ============================================================ */
+
+:root{
+  /* palette */
+  --bg-near-black:#16120E;
+  --bg-footer:#100D0A;
+  --ember:#E7591F;
+  --heat:#F2913C;
+  --warm-white:#F4EEE3;
+  --ink:#2A2622;
+  --muted:#8A8076;
+  --light-1:#FBFAF7;
+  --light-2:#FFFFFF;
+  --hairline:#D6D1C8;
+  --hairline-soft:#E2DDD4;
+  --bar:#ECE7DE;
+  --dark-muted:#5A5248;
+
+  /* type */
+  --font-display:'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-body:'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* layout */
+  --maxw:1080px;
+  --pad-x:clamp(22px, 5vw, 40px);
+  --pad-y:clamp(56px, 8vw, 80px);
+  --nav-h:64px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--light-2);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+::selection{ background:var(--ember); color:#fff; }
+
+a{ color:inherit; text-decoration:none; }
+
+img{ display:block; max-width:100%; }
+
+/* visible keyboard focus — 2px ember, 3px offset (never removed without replacement) */
+a:focus-visible,
+button:focus-visible{
+  outline:2px solid var(--ember);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.shell{ max-width:var(--maxw); margin:0 auto; padding-left:var(--pad-x); padding-right:var(--pad-x); }
+
+.skip-link{
+  position:absolute; left:12px; top:-48px;
+  background:var(--ember); color:#fff;
+  padding:10px 16px; border-radius:999px;
+  font-family:var(--font-mono); font-size:12px;
+  z-index:100; transition:top .15s ease;
+}
+.skip-link:focus{ top:12px; }
+
+/* shared mono utility label */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--ember);
+  margin:0 0 18px;
+}
+
+.section-heading{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(28px, 4vw, 40px);
+  line-height:1.05;
+  letter-spacing:-0.02em;
+  margin:0 0 22px;
+}
+
+/* ===================== 1. STICKY NAV ===================== */
+.nav{
+  position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,0.86);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--hairline);
+}
+.nav__inner{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px; min-height:var(--nav-h);
+}
+.wordmark{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:19px;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.wordmark__with{ color:var(--ember); }
+
+.nav__right{ display:flex; align-items:center; gap:8px; }
+.nav__links{ display:flex; gap:26px; align-items:center; margin-right:14px; }
+.nav__link{
+  font-size:14px; font-weight:500; color:var(--ink);
+  padding:6px 2px; position:relative;
+  transition:color .18s ease;
+}
+.nav__link::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--ember); transform:scaleX(0); transform-origin:left;
+  transition:transform .22s ease;
+}
+.nav__link:hover{ color:var(--ember); }
+.nav__link:hover::after{ transform:scaleX(1); }
+
+/* outlined pill CTA in nav */
+.pill{
+  display:inline-flex; align-items:center; gap:9px;
+  border-radius:999px;
+  font-family:var(--font-body);
+  font-weight:600;
+  cursor:pointer; border:none; white-space:nowrap;
+  transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease, opacity .18s ease;
+}
+.pill svg{ flex:0 0 auto; }
+
+.pill--nav{
+  padding:9px 17px; font-size:13px;
+  border:1.5px solid var(--ember); color:var(--ember);
+  background:transparent;
+}
+.pill--nav:hover{ background:var(--ember); color:#fff; }
+
+.pill--primary{
+  padding:13px 22px; font-size:14px;
+  background:var(--ember); color:#fff;
+}
+.pill--primary:hover{ background:#cf4a14; transform:translateY(-1px); }
+
+.pill--ghost{
+  padding:13px 22px; font-size:14px;
+  border:1.5px solid var(--ink); color:var(--ink); background:transparent;
+}
+.pill--ghost:hover{ background:var(--ink); color:var(--warm-white); transform:translateY(-1px); }
+
+.pill--lg{ padding:15px 28px; font-size:15px; }
+
+/* mobile menu toggle (hidden on desktop) */
+.nav__toggle{
+  display:none; align-items:center; justify-content:center;
+  width:42px; height:42px; border:1.5px solid var(--hairline);
+  background:transparent; border-radius:8px; cursor:pointer; color:var(--ink);
+}
+.nav__panel{ display:contents; }
+
+/* ===================== 2. HERO ===================== */
+.hero{
+  position:relative; overflow:hidden;
+  padding-top:clamp(48px, 8vw, 84px);
+  padding-bottom:clamp(40px, 6vw, 64px);
+  background:linear-gradient(180deg,#F7F4EE 0%, #FFFFFF 72%);
+}
+/* dawn glow — a warm light low on the horizon that rises in on load */
+.hero__glow{
+  position:absolute; left:50%; bottom:-30%; transform:translateX(-50%);
+  width:140%; height:90%;
+  background:radial-gradient(60% 60% at 50% 100%,
+              rgba(231,89,31,0.20) 0%,
+              rgba(242,145,60,0.12) 38%,
+              rgba(242,145,60,0) 70%);
+  pointer-events:none; z-index:0;
+}
+.hero > .shell{ position:relative; z-index:1; }
+
+.hero__pillars{
+  display:flex; flex-wrap:wrap; gap:9px;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:26px;
+}
+.hero__pillars .sep{ color:var(--hairline); }
+
+.hero__headline{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(38px, 8vw, 76px);
+  line-height:1.0;
+  letter-spacing:-0.03em;
+  margin:0;
+  max-width:14ch;
+}
+.hero__headline .heat{ color:var(--heat); }
+
+.hero__lead{
+  font-size:clamp(16px, 2.2vw, 19px);
+  color:#5b534b;
+  max-width:46ch;
+  margin:24px 0 0;
+}
+
+.hero__ctas{ display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+
+/* ---- The Standard Line (signature) ---- */
+.standard-line{ margin-top:clamp(48px, 7vw, 72px); }
+.standard-line__cap{
+  font-family:var(--font-mono);
+  font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--ember); margin-bottom:12px;
+}
+.standard-line__rule{
+  position:relative; height:1px; background:var(--ember);
+  transform:scaleX(1); transform-origin:left center;
+}
+.standard-line__ticks{
+  display:flex; justify-content:space-between; gap:8px;
+  margin-top:11px;
+  font-family:var(--font-mono);
+  font-size:10px; letter-spacing:0.08em; color:var(--muted);
+}
+.standard-line__ticks span{ white-space:nowrap; }
+.standard-line__ticks span:first-child{ color:var(--ember); }
+.standard-line__ticks span:last-child{ color:var(--ink); }
+
+/* ===================== 3. THE SHOW ===================== */
+.show{ padding-block:var(--pad-y); background:var(--light-1); border-top:1px solid var(--hairline); }
+.show__grid{ display:flex; gap:clamp(32px,5vw,56px); flex-wrap:wrap; align-items:flex-start; }
+.show__main{ flex:1 1 380px; min-width:300px; }
+.show__body{ font-size:16px; color:#5b534b; max-width:48ch; margin:0; }
+.tags{ display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
+.tag{
+  padding:7px 14px; border:1px solid var(--hairline); border-radius:999px;
+  font-family:var(--font-mono); font-size:11px; color:var(--muted);
+}
+
+.statstack{ flex:0 0 280px; min-width:240px; display:flex; flex-direction:column; gap:14px; }
+.stat{
+  border:1px solid var(--hairline); border-radius:3px;
+  padding:18px 20px; display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  background:var(--light-2);
+}
+.stat__value{ font-family:var(--font-display); font-weight:700; font-size:28px; letter-spacing:-0.02em; line-height:1; }
+.stat__value .unit{ font-family:var(--font-body); font-size:14px; font-weight:500; color:var(--muted); }
+.stat__label{ font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+
+/* ===================== 4. THE STANDARD (SUPER6) ===================== */
+.standard{ padding-block:clamp(60px,8vw,88px); background:var(--bg-near-black); color:var(--warm-white); }
+.standard .eyebrow{ color:var(--ember); }
+.standard__heading{ color:var(--warm-white); max-width:18ch; }
+.standard__sub{ font-family:var(--font-mono); font-size:11px; letter-spacing:0.04em; color:var(--dark-muted); margin:0 0 30px; }
+
+.std-row{
+  display:flex; align-items:baseline; gap:clamp(16px,3vw,28px);
+  padding:20px 0;
+  border-bottom:1px solid var(--ember);   /* the Standard Line, returned as a baseline */
+}
+.std-row__num{
+  font-family:var(--font-mono); font-size:13px; color:var(--ember);
+  flex:0 0 auto; width:30px;
+}
+.std-row__title{
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(19px, 3.2vw, 27px); letter-spacing:-0.01em; line-height:1.1;
+  color:var(--warm-white);
+  transition:color .18s ease;
+}
+.std-row:hover .std-row__title{ color:var(--heat); }
+
+/* ===================== 5. EPISODES ===================== */
+.episodes{ padding-block:var(--pad-y); background:var(--light-2); border-top:1px solid var(--hairline); }
+.episodes__head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:12px; flex-wrap:wrap; margin-bottom:30px;
+}
+.episodes__aside{ font-family:var(--font-mono); font-size:11px; color:var(--muted); }
+.grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+
+.epcard{
+  border:1px solid var(--hairline); border-radius:3px; padding:18px;
+  display:flex; flex-direction:column; gap:14px; background:var(--light-2);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.epcard:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(42,38,34,0.10); border-color:var(--heat); }
+.epcard__art{
+  aspect-ratio:1/1; border-radius:2px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(242,145,60,0.55), rgba(231,89,31,0) 55%),
+    linear-gradient(150deg, #1d1813 0%, #2a2017 60%, #3a2a1c 100%);
+  position:relative; display:flex; align-items:flex-end; padding:14px;
+  overflow:hidden;
+}
+.epcard__art::after{ /* thin ember datum echoing the standard line (fallback art only) */
+  content:""; position:absolute; left:14px; right:14px; bottom:42px; height:1px;
+  background:rgba(231,89,31,0.55); z-index:1;
+}
+.epcard__mark{ /* fallback label, shown until real artwork loads */
+  position:relative; z-index:1;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--heat);
+}
+/* real Spotify cover art — covers the gradient fallback once loaded */
+.epcard__img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; z-index:2;
+  opacity:0; transition:opacity .35s ease;
+}
+.epcard__img.is-loaded{ opacity:1; }
+@media (prefers-reduced-motion: reduce){ .epcard__img{ transition:none; } }
+.epcard__num{ font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; color:var(--ember); }
+.epcard__title{ font-family:var(--font-display); font-weight:600; font-size:19px; letter-spacing:-0.01em; line-height:1.15; color:var(--ink); margin:0; }
+.epcard__play{
+  margin-top:auto; display:flex; align-items:center; gap:8px;
+  font-size:13px; font-weight:600; color:var(--ember);
+}
+
+/* ===================== 6. ECOSYSTEM ===================== */
+.ecosystem{ padding-block:var(--pad-y); background:var(--light-1); border-top:1px solid var(--hairline); }
+.brand-card{
+  border:1px solid var(--hairline); border-radius:3px; padding:24px;
+  display:flex; flex-direction:column; gap:13px; background:var(--light-2);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.brand-card:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(42,38,34,0.10); }
+.brand-card__mark{
+  width:40px; height:40px; border-radius:50%;
+  background:radial-gradient(circle at 32% 30%, var(--heat), var(--ember));
+}
+.brand-card__name{ font-family:var(--font-display); font-weight:700; font-size:19px; letter-spacing:-0.01em; color:var(--ink); }
+.brand-card__tag{ font-family:var(--font-mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ember); }
+.brand-card__desc{ font-size:14.5px; color:#5b534b; margin:2px 0 0; }
+
+/* ===================== 7. ABOUT LEE ===================== */
+.about{ padding-block:var(--pad-y); background:var(--light-2); border-top:1px solid var(--hairline); }
+.about__grid{ display:flex; gap:clamp(28px,5vw,48px); flex-wrap:wrap; align-items:flex-start; }
+.about__portrait{
+  flex:0 0 220px; aspect-ratio:4/5; border-radius:3px; min-width:180px;
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(242,145,60,0.45), rgba(231,89,31,0) 55%),
+    linear-gradient(160deg, #1d1813, #2a2017 60%, #3a2a1c);
+  display:flex; align-items:center; justify-content:center; color:var(--heat);
+  font-family:var(--font-display); font-weight:800; font-size:64px; letter-spacing:-0.03em;
+}
+.about__body{ flex:1 1 360px; min-width:300px; }
+.about__text{ font-size:16px; color:#5b534b; max-width:52ch; margin:0; }
+
+/* ===================== 8. FINAL CTA ===================== */
+.finalcta{ padding-block:clamp(64px,9vw,96px); background:var(--bg-near-black); color:var(--warm-white); text-align:center; }
+.finalcta__heading{
+  font-family:var(--font-display); font-weight:800;
+  font-size:clamp(34px, 6vw, 60px); line-height:1.02; letter-spacing:-0.03em;
+  margin:0 auto; max-width:16ch;
+}
+.finalcta__sub{ font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em; color:var(--muted); margin:18px auto 28px; }
+
+/* ===================== 9. FOOTER ===================== */
+.footer{ background:var(--bg-footer); color:var(--muted); padding-block:36px; }
+.footer__inner{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.footer__mark{ font-family:var(--font-display); font-weight:800; font-size:17px; letter-spacing:-0.02em; color:var(--warm-white); }
+.footer__mark .wordmark__with{ color:var(--ember); }
+.footer__social{ display:flex; gap:18px; flex-wrap:wrap; }
+.footer__link{
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:var(--font-mono); font-size:12px; color:var(--muted);
+  transition:color .18s ease;
+}
+.footer__link:hover{ color:var(--warm-white); }
+.footer__link svg{ opacity:.85; }
+.footer__legal{ font-family:var(--font-mono); font-size:11px; color:var(--dark-muted); margin-top:22px; }
+
+/* ===================== MOTION ===================== */
+@media (prefers-reduced-motion: no-preference){
+  /* hero load sequence — only when JS present and motion allowed */
+  .js .hero__glow{ opacity:0; transform:translate(-50%, 22%); transition:opacity 1.1s ease, transform 1.4s cubic-bezier(.16,.84,.36,1); }
+  .js .hero.is-loaded .hero__glow{ opacity:1; transform:translate(-50%, 0); }
+
+  .js .hero__headline,
+  .js .hero__lead,
+  .js .hero__ctas,
+  .js .hero__pillars{ opacity:0; transform:translateY(10px); transition:opacity .7s ease, transform .7s cubic-bezier(.16,.84,.36,1); }
+  .js .hero.is-loaded .hero__pillars{ transition-delay:.05s; }
+  .js .hero.is-loaded .hero__headline{ transition-delay:.12s; }
+  .js .hero.is-loaded .hero__lead{ transition-delay:.22s; }
+  .js .hero.is-loaded .hero__ctas{ transition-delay:.30s; }
+  .js .hero.is-loaded .hero__headline,
+  .js .hero.is-loaded .hero__lead,
+  .js .hero.is-loaded .hero__ctas,
+  .js .hero.is-loaded .hero__pillars{ opacity:1; transform:none; }
+
+  /* the standard line draws left to right */
+  .js .standard-line__rule{ transform:scaleX(0); transition:transform 1s cubic-bezier(.7,0,.2,1) .35s; }
+  .js .hero.is-loaded .standard-line__rule{ transform:scaleX(1); }
+  .js .standard-line__ticks{ opacity:0; transition:opacity .6s ease 1.05s; }
+  .js .hero.is-loaded .standard-line__ticks{ opacity:1; }
+
+  /* super6 scroll reveal (staggered) + drawing baselines */
+  .js .std-row{ opacity:0; transform:translateY(12px); transition:opacity .55s ease, transform .55s cubic-bezier(.16,.84,.36,1); }
+  .js .std-row.is-visible{ opacity:1; transform:none; }
+  .js .std-row{ border-bottom-color:transparent; }
+  .js .std-row::after{
+    content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+    background:var(--ember); transform:scaleX(0); transform-origin:left center;
+    transition:transform .6s cubic-bezier(.7,0,.2,1);
+  }
+  .js .std-row.is-visible::after{ transform:scaleX(1); }
+  .js .std-row{ position:relative; }
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width:760px){
+  .nav__toggle{ display:inline-flex; }
+  .nav__links{
+    position:absolute; top:calc(var(--nav-h) - 1px); left:0; right:0;
+    flex-direction:column; align-items:stretch; gap:0;
+    background:var(--light-2); border-bottom:1px solid var(--hairline);
+    margin-right:0; padding:6px var(--pad-x) 14px;
+    box-shadow:0 12px 24px rgba(42,38,34,0.08);
+    display:none;
+  }
+  .nav__links.is-open{ display:flex; }
+  .nav__link{ padding:13px 0; border-bottom:1px solid var(--hairline-soft); font-size:16px; }
+  .nav__link:last-child{ border-bottom:none; }
+  .nav__link::after{ display:none; }
+
+  .grid-3{ grid-template-columns:1fr; }
+  .statstack{ flex:1 1 100%; }
+  .standard-line__ticks{ flex-wrap:wrap; gap:6px 16px; }
+}
+@media (max-width:480px){
+  /* keep the Spotify CTA visible but compact — icon only, label still in aria-label */
+  .pill--nav .pill__label{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .pill--nav{ padding:10px; }
+  .pill--nav svg{ width:16px; height:16px; }
+}
+@media (min-width:761px){
+  .nav__toggle{ display:none; }
+  .nav__links{ display:flex !important; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- 1. STICKY NAV -->
+<header class="nav">
+  <div class="shell nav__inner">
+    <a class="wordmark" href="#top" aria-label="RiseWithLee home">Rise<span class="wordmark__with">[With]</span>Lee</a>
+
+    <div class="nav__right">
+      <nav class="nav__panel" aria-label="Primary">
+        <div class="nav__links" id="nav-links">
+          <a class="nav__link" href="#show">The Show</a>
+          <a class="nav__link" href="#standard">The Standard</a>
+          <a class="nav__link" href="#episodes">Episodes</a>
+        </div>
+      </nav>
+
+      <a class="pill pill--nav" href="https://open.spotify.com/show/09u8YEx6YZw2sj0Xzril9f" target="_blank" rel="noopener" aria-label="Listen to RiseWithLee on Spotify">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0Zm5.5 17.32a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.59 11.66 1.34.35.22.46.68.25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.37-1.33 9.79-.68 13.5 1.6.44.27.58.85.31 1.29Zm.13-3.4C15.8 8.36 9.3 8.15 5.6 9.28a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.43-1.04 15.94 1.63a1.12 1.12 0 1 1-1.15 1.93Z"/></svg>
+        <span class="pill__label">Listen on Spotify</span>
+      </a>
+
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- 2. HERO -->
+  <section class="hero" id="hero" aria-labelledby="hero-headline">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="shell">
+      <p class="hero__pillars">
+        <span>Discipline</span><span class="sep">/</span>
+        <span>Mindset</span><span class="sep">/</span>
+        <span>Perseverance</span><span class="sep">/</span>
+        <span>Faith</span><span class="sep">/</span>
+        <span>Growth</span>
+      </p>
+
+      <h1 class="hero__headline" id="hero-headline">You're not waiting<br>to feel ready.<br><span class="heat">You're rising.</span></h1>
+
+      <p class="hero__lead">A weekly podcast on discipline, mindset, and faith. One idea, three true stories, about twenty honest minutes.</p>
+
+      <div class="hero__ctas">
+        <a class="pill pill--primary" href="https://open.spotify.com/show/09u8YEx6YZw2sj0Xzril9f" target="_blank" rel="noopener" aria-label="Listen to RiseWithLee on Spotify">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0Zm5.5 17.32a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.59 11.66 1.34.35.22.46.68.25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.37-1.33 9.79-.68 13.5 1.6.44.27.58.85.31 1.29Zm.13-3.4C15.8 8.36 9.3 8.15 5.6 9.28a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.43-1.04 15.94 1.63a1.12 1.12 0 1 1-1.15 1.93Z"/></svg>
+          Listen on Spotify
+        </a>
+        <a class="pill pill--ghost" href="#standard">See the Standard</a>
+      </div>
+
+      <!-- The Standard Line — signature element -->
+      <div class="standard-line" aria-hidden="true">
+        <div class="standard-line__cap">The Standard Line</div>
+        <div class="standard-line__rule"></div>
+        <div class="standard-line__ticks">
+          <span>00 · RISE</span>
+          <span>WEEKLY</span>
+          <span>~20 MIN</span>
+          <span>NO HYPE</span>
+          <span>06 · STANDARD</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. THE SHOW -->
+  <section class="show" id="show" aria-labelledby="show-heading">
+    <div class="shell show__grid">
+      <div class="show__main">
+        <p class="eyebrow">The Show</p>
+        <h2 class="section-heading" id="show-heading">One idea.<br>Three stories.<br>Twenty minutes.</h2>
+        <p class="show__body">Every episode takes a single principle worth living by and carries it with three true stories — then hands you one thing to do about it before the week starts. No hype. No shortcuts. Built for people doing the quiet work of becoming who they said they'd be.</p>
+        <div class="tags">
+          <span class="tag">discipline</span>
+          <span class="tag">adversity</span>
+          <span class="tag">consistency</span>
+          <span class="tag">faith</span>
+        </div>
+      </div>
+
+      <div class="statstack" aria-label="At a glance">
+        <div class="stat">
+          <span class="stat__value">Weekly</span>
+          <span class="stat__label">cadence</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">~20<span class="unit"> min</span></span>
+          <span class="stat__label">length</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">3<span class="unit"> brands</span></span>
+          <span class="stat__label">ecosystem</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THE STANDARD (SUPER6) — centerpiece -->
+  <section class="standard" id="standard" aria-labelledby="standard-heading">
+    <div class="shell">
+      <p class="eyebrow">The Standard</p>
+      <h2 class="section-heading standard__heading" id="standard-heading">Six standards.<br>No exceptions.</h2>
+      <p class="standard__sub">THE SUPER6 — WHAT THE SHOW IS BUILT ON</p>
+
+      <ol class="standard__list" role="list" style="list-style:none; margin:0; padding:0;">
+        <li class="std-row"><span class="std-row__num">01</span><span class="std-row__title">Discipline Over Feelings</span></li>
+        <li class="std-row"><span class="std-row__num">02</span><span class="std-row__title">Control Your Mind</span></li>
+        <li class="std-row"><span class="std-row__num">03</span><span class="std-row__title">Earn Everything</span></li>
+        <li class="std-row"><span class="std-row__num">04</span><span class="std-row__title">Loyalty Is Everything</span></li>
+        <li class="std-row"><span class="std-row__num">05</span><span class="std-row__title">Consistency Beats Talent</span></li>
+        <li class="std-row"><span class="std-row__num">06</span><span class="std-row__title">Never Lower the Standard</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. EPISODES -->
+  <section class="episodes" id="episodes" aria-labelledby="episodes-heading">
+    <div class="shell">
+      <div class="episodes__head">
+        <div>
+          <p class="eyebrow">Episodes</p>
+          <h2 class="section-heading" id="episodes-heading" style="margin-bottom:0;">Start here.</h2>
+        </div>
+        <span class="episodes__aside">→ every episode links to Spotify</span>
+      </div>
+
+      <!-- Episode cards are rendered from the single EPISODES array in the script below. -->
+      <div class="grid-3" id="episodes-grid"></div>
+      <noscript>
+        <div class="grid-3">
+          <a class="epcard" href="https://open.spotify.com/episode/4U0LffgsZgOA3MjVRvPw0h" target="_blank" rel="noopener"><span class="epcard__num">EP · 01</span><h3 class="epcard__title">Who Has the Most Control of Your Life? Take Your Power Back</h3><span class="epcard__play">Play on Spotify</span></a>
+          <a class="epcard" href="https://open.spotify.com/episode/0tih5p4VYOTQMrSzQkxLP1" target="_blank" rel="noopener"><span class="epcard__num">EP · 02</span><h3 class="epcard__title">Choose Your Own Path | The Discipline to Rise Alone</h3><span class="epcard__play">Play on Spotify</span></a>
+          <a class="epcard" href="https://open.spotify.com/episode/3cRyWiXPjywGh70naIOURc" target="_blank" rel="noopener"><span class="epcard__num">EP · 03</span><h3 class="epcard__title">Sometimes Being Alone Saves You | Healing, Self-Worth &amp; Healthy Love</h3><span class="epcard__play">Play on Spotify</span></a>
+        </div>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- 6. ECOSYSTEM -->
+  <section class="ecosystem" id="ecosystem" aria-labelledby="ecosystem-heading">
+    <div class="shell">
+      <p class="eyebrow" id="ecosystem-heading">The Ecosystem</p>
+      <div class="grid-3">
+        <div class="brand-card">
+          <span class="brand-card__mark" aria-hidden="true"></span>
+          <span class="brand-card__name">RiseWithLee</span>
+          <span class="brand-card__tag">Flagship · English</span>
+          <p class="brand-card__desc">The flagship show. Discipline, mindset, and the standard — in English, every week.</p>
+        </div>
+        <div class="brand-card">
+          <span class="brand-card__mark" aria-hidden="true"></span>
+          <span class="brand-card__name">PrayWithLee Daily</span>
+          <span class="brand-card__tag">Daily · Faith</span>
+          <p class="brand-card__desc">A short daily word — scripture, reflection, and a reason to keep going.</p>
+        </div>
+        <div class="brand-card">
+          <span class="brand-card__mark" aria-hidden="true"></span>
+          <span class="brand-card__name">CreceConLee</span>
+          <span class="brand-card__tag">Español</span>
+          <p class="brand-card__desc">El mismo estándar en español. Crecimiento, disciplina y fe para cada semana.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ABOUT LEE -->
+  <section class="about" id="about" aria-labelledby="about-heading">
+    <div class="shell about__grid">
+      <div class="about__portrait" aria-hidden="true">L</div>
+      <div class="about__body">
+        <p class="eyebrow">About Lee</p>
+        <h2 class="section-heading" id="about-heading">No guru act.</h2>
+        <p class="about__text">I'm Lee. I spent years in operations and logistics — early mornings, long shifts, and lessons that only showed up when things got hard. RiseWithLee started with one question: what actually holds up when motivation runs out? This is where I work through that, honestly and out loud. No shortcuts, no highlight reel. Just the standard, one week at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FINAL CTA -->
+  <section class="finalcta" aria-labelledby="finalcta-heading">
+    <div class="shell">
+      <h2 class="finalcta__heading" id="finalcta-heading">Don't lower the standard.</h2>
+      <p class="finalcta__sub">NEW EPISODE EVERY WEEK · FREE, WHEREVER YOU LISTEN</p>
+      <a class="pill pill--primary pill--lg" href="https://open.spotify.com/show/09u8YEx6YZw2sj0Xzril9f" target="_blank" rel="noopener" aria-label="Follow RiseWithLee on Spotify">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0Zm5.5 17.32a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.59 11.66 1.34.35.22.46.68.25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.37-1.33 9.79-.68 13.5 1.6.44.27.58.85.31 1.29Zm.13-3.4C15.8 8.36 9.3 8.15 5.6 9.28a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.43-1.04 15.94 1.63a1.12 1.12 0 1 1-1.15 1.93Z"/></svg>
+        Follow on Spotify
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- 9. FOOTER -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__inner">
+      <span class="footer__mark">Rise<span class="wordmark__with">[With]</span>Lee</span>
+      <nav class="footer__social" aria-label="Social links">
+        <a class="footer__link" href="https://open.spotify.com/show/09u8YEx6YZw2sj0Xzril9f" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0Zm5.5 17.32a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.59 11.66 1.34.35.22.46.68.25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.37-1.33 9.79-.68 13.5 1.6.44.27.58.85.31 1.29Zm.13-3.4C15.8 8.36 9.3 8.15 5.6 9.28a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.43-1.04 15.94 1.63a1.12 1.12 0 1 1-1.15 1.93Z"/></svg>
+          Spotify
+        </a>
+        <a class="footer__link" href="https://youtube.com" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.5a3 3 0 0 0-2.1-2.12C19.5 3.9 12 3.9 12 3.9s-7.5 0-9.4.48A3 3 0 0 0 .5 6.5 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.5 3 3 0 0 0 2.1 2.12C4.5 20.1 12 20.1 12 20.1s7.5 0 9.4-.48a3 3 0 0 0 2.1-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.5ZM9.6 15.5v-7l6.2 3.5-6.2 3.5Z"/></svg>
+          YouTube
+        </a>
+        <a class="footer__link" href="https://instagram.com" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a class="footer__link" href="https://tiktok.com" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 2h-3v13.2a2.7 2.7 0 1 1-2.3-2.67V9.4a5.9 5.9 0 1 0 5.3 5.87V8.6a6.6 6.6 0 0 0 3.7 1.13V6.7a3.6 3.6 0 0 1-3.6-3.6V2Z"/></svg>
+          TikTok
+        </a>
+        <a class="footer__link" href="https://facebook.com" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-7H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.88h-2.34v7A10 10 0 0 0 22 12Z"/></svg>
+          Facebook
+        </a>
+      </nav>
+    </div>
+    <p class="footer__legal">© 2026 RiseWithLee · Discipline · Mindset · Faith</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var docEl = document.documentElement;
+  docEl.classList.add('js');
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============================================================
+     EPISODES — single source of truth.
+     To add / change / reorder episodes, edit ONLY this array.
+     Paste the episode ID from any Spotify episode share URL:
+       https://open.spotify.com/episode/<ID>?si=...   ->  use <ID>
+     Title + cover art + links update automatically everywhere.
+     ============================================================ */
+  var EPISODES = [
+    { id: '4U0LffgsZgOA3MjVRvPw0h', title: 'Who Has the Most Control of Your Life? Take Your Power Back' },
+    { id: '0tih5p4VYOTQMrSzQkxLP1', title: 'Choose Your Own Path | The Discipline to Rise Alone' },
+    { id: '3cRyWiXPjywGh70naIOURc', title: 'Sometimes Being Alone Saves You | Healing, Self-Worth & Healthy Love' }
+  ];
+
+  var SPOTIFY_PLAY_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0Zm5.5 17.32a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.59 11.66 1.34.35.22.46.68.25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.8c4.37-1.33 9.79-.68 13.5 1.6.44.27.58.85.31 1.29Zm.13-3.4C15.8 8.36 9.3 8.15 5.6 9.28a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.43-1.04 15.94 1.63a1.12 1.12 0 1 1-1.15 1.93Z"/></svg>';
+
+  function episodeUrl(ep){ return 'https://open.spotify.com/episode/' + ep.id; }
+
+  function renderEpisodes(){
+    var grid = document.getElementById('episodes-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    EPISODES.forEach(function(ep, i){
+      var n = (i + 1 < 10 ? '0' : '') + (i + 1);
+      var url = episodeUrl(ep);
+
+      var card = document.createElement('a');
+      card.className = 'epcard';
+      card.href = url;
+      card.target = '_blank';
+      card.rel = 'noopener';
+      card.setAttribute('aria-label', 'Play episode ' + (i + 1) + ': ' + ep.title + ' on Spotify');
+
+      var art = document.createElement('span');
+      art.className = 'epcard__art';
+      var mark = document.createElement('span');
+      mark.className = 'epcard__mark';
+      mark.textContent = 'RiseWithLee \u00B7 ' + n;   // fallback label until art loads
+      var img = document.createElement('img');
+      img.className = 'epcard__img';
+      img.alt = '';                                   // decorative; card is already labelled
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      img.addEventListener('load', function(){ img.classList.add('is-loaded'); });
+      art.appendChild(mark);
+      art.appendChild(img);
+
+      var num = document.createElement('span');
+      num.className = 'epcard__num';
+      num.textContent = 'EP \u00B7 ' + n;
+
+      var title = document.createElement('h3');
+      title.className = 'epcard__title';
+      title.textContent = ep.title;
+
+      var play = document.createElement('span');
+      play.className = 'epcard__play';
+      play.innerHTML = SPOTIFY_PLAY_ICON + ' Play on Spotify';
+
+      card.appendChild(art);
+      card.appendChild(num);
+      card.appendChild(title);
+      card.appendChild(play);
+      grid.appendChild(card);
+
+      loadArtwork(ep, img);
+    });
+  }
+
+  /* Pull the correct cover art straight from Spotify (oEmbed).
+     If it can't be reached, the forged-gradient fallback stays. */
+  function loadArtwork(ep, img){
+    if (!('fetch' in window)) return;
+    var endpoint = 'https://open.spotify.com/oembed?url=' + encodeURIComponent(episodeUrl(ep));
+    fetch(endpoint, { mode: 'cors' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){ if (data && data.thumbnail_url){ img.src = data.thumbnail_url; } })
+      .catch(function(){ /* keep gradient fallback */ });
+  }
+
+  renderEpisodes();
+
+  /* --- Mobile nav toggle --- */
+  var toggle = document.getElementById('nav-toggle');
+  var links  = document.getElementById('nav-links');
+  if (toggle && links){
+    toggle.addEventListener('click', function(){
+      var open = links.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    // close after choosing a destination
+    links.addEventListener('click', function(e){
+      if (e.target.closest('a')){
+        links.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.setAttribute('aria-label','Open menu');
+      }
+    });
+  }
+
+  /* --- Hero load sequence (dawn glow + line draw) --- */
+  var hero = document.getElementById('hero');
+  if (hero){
+    if (reduceMotion){
+      hero.classList.add('is-loaded'); // instant final state
+    } else {
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){ hero.classList.add('is-loaded'); });
+      });
+    }
+  }
+
+  /* --- Super6 scroll reveal (staggered) --- */
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.std-row'));
+  if (rows.length){
+    if (reduceMotion || !('IntersectionObserver' in window)){
+      rows.forEach(function(r){ r.classList.add('is-visible'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            var i = rows.indexOf(entry.target);
+            var delay = Math.max(0, i) * 90;
+            setTimeout(function(){ entry.target.classList.add('is-visible'); }, delay);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+      rows.forEach(function(r){ io.observe(r); });
+    }
+  }
+})();
+</script>
+</body>
+</html>
